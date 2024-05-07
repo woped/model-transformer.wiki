@@ -50,3 +50,31 @@ The following table contains the commands needed for executing the corresponding
 |Function Name | Command |
 | ------------ | ------- |
 | `health`     | `functions-framework --target "get_health" --source "src/health/main.py" --signature-type "http" --port 8888` |
+
+
+## Debugging
+To Debug the local cloud function in the suggested IDE (MS VS Code) you will have to create a launch configuration. Do this by creating a `launch.json` file in the `.vscode` directory.
+The use the following template create you required launch / debug configs:
+```json
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "<DISPLAY_NAME_OF_YOUR_CONFIG>", // display name of launch config
+            "type": "python",
+            "request": "launch",
+            "python": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/python",               // path to python installation of conda env
+            "program": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/functions-framework", // path to functions framework installtion of conda env
+            "args": [
+                "--target", "get_health",           // name of function
+                "--source", "src/health/main.py",   // path to main.py file of cloud function
+                "--signature-type", "http",
+                "--port", "8888"
+            ],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+    ]
+}
+
+```
