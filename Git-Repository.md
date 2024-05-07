@@ -1,3 +1,18 @@
+# Guidelines
+
+### Merging into main
+There are several requirements that need to be met before merging into the `main` Branch since it always reflects the currently deployed productive source code. The pull request will tell you wether merging is possible or if there are any unmet requirements.
+
+ > **Note:** When merging always choose `Squash and merge` to squash all commits within the PR into one single commit! 
+
+
+### Branches
+For each development task, create a separate branch. Each logically completed individual task should be committed. A branch always corresponds to a issue and adhere to the following naming convention:
+```html
+WWI21-<ISSUE_NO>-<DESCRIPTION>
+WWI21-58-poc-setup
+``` 
+
 # Secrets
 
 This section describes and explains all the required secrets stored in this repository.
