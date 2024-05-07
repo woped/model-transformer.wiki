@@ -63,8 +63,8 @@ The use the following template create you required launch / debug configs:
             "name": "<DISPLAY_NAME_OF_YOUR_CONFIG>", // display name of launch config
             "type": "python",
             "request": "launch",
-            "python": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/python",               // path to python installation of conda env
-            "program": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/functions-framework", // path to functions framework installtion of conda env
+            "python": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/python",               // path to python installation (of conda environment)
+            "program": "/Users/name/miniconda3/envs/GCF-BPMN-PNML-transformer/bin/functions-framework", // path to functions framework installtion (of conda environment)
             "args": [
                 "--target", "get_health",           // name of function
                 "--source", "src/health/main.py",   // path to main.py file of cloud function
@@ -77,4 +77,5 @@ The use the following template create you required launch / debug configs:
     ]
 }
 
+Set your breakpoints and run the desired function by going to the `Run and debug` view, selecting the corresponding launch config in the top left corner and hitting the small green play button next to it.
 ```
