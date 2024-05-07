@@ -5,25 +5,8 @@
 To develop locally you will need to install the following software
  - [miniconda](https://docs.anaconda.com/free/miniconda/miniconda-install/) 
 
-## IDE
-
-For local development we suggest the following IDE:
- - [Microsoft Visual Studio Code](https://code.visualstudio.com/)
-
-Then perform the following action in VS Code:
- - Set the correct code Interpreter 
-   > Hit `CTRL` + `shift` + `P` and type Pthon: select interpreter and choose `GCF-BPMN-PNML-transformer`
-
- - Install the suggested Extensions
-   > `Ruff`, `GitHub Actions`
-
- - Configure the testing environment
-   > Go to the Testing Tab within VS Code and hit `Configure Python Tests`, then select `pytest` and the the `/test` directory.
-
-
 
 ## Python & Dependencies
-
 
 **Python**
 The transformer is written in `Python 3.12.0`.
@@ -35,11 +18,28 @@ All dependencies needed for the project are listed in the `requirements.txt` fil
  > Installing Dependencies from `requirements.txt`:  
  > `pip install -r requirements.txt`
 
+
+## IDE
+
+For local development we suggest the following IDE:
+ - [Microsoft Visual Studio Code](https://code.visualstudio.com/)
+
+Then perform the following action in VS Code:
+ - Set the correct code Interpreter
+   > Hit `CTRL` + `shift` + `P` and type Pthon: select interpreter and choose the created conda environment`GCF-BPMN-PNML-transformer`
+
+ - Install the suggested Extensions
+   > `Ruff`, `GitHub Actions`
+
+ - Configure the testing environment
+   > Go to the Testing Tab within VS Code and hit `Configure Python Tests`, then select `pytest` and the the `/test` directory.
+
+
 ---
 
 # Running Cloud Functions Locally
 
-## External Docu
+## External Docs
  - [Cloud Functions Local Development](https://cloud.google.com/functions/docs/running/overview)
  - [Run functions with Functions Framework](https://cloud.google.com/functions/docs/running/function-frameworks#functions-local-ff-configure-python)
 
