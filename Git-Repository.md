@@ -9,8 +9,8 @@ There are several requirements that need to be met before merging into the `main
 ### Branches
 For each development task, create a separate branch. Each logically completed individual task should be committed. A branch always corresponds to a issue and adhere to the following naming convention:
 ```html
-WWI21-<ISSUE_NO>-<DESCRIPTION>
-WWI21-58-poc-setup
+WWI21/<ISSUE_NO>-<DESCRIPTION>
+WWI21/58-poc-setup
 ``` 
 
 
