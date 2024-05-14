@@ -6,6 +6,7 @@ For this the supported elements and transformation rules will be shown.
 
 # BPMN transformation rules
 The following sections will show which elements will be transformed to which petrinet element.
+
 ## To Petrinet
 ### Supported Elements
 | BPMN | Petrinet |
@@ -20,6 +21,18 @@ The following sections will show which elements will be transformed to which pet
 |![bXORS](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/83efb83d-a7b9-428c-91ec-e117cba4ebd1) |![pXORS](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/b9b1691d-0c85-4b6e-8484-eb8c46435446) |
 |![bORJ](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/4c471104-3ce0-40ce-8ff7-6a93b8c47c1f)| There are no equivalent mappings for OR Gates. OR Gates will be replaced with a combination of AND and XOR Gates before the actual transformation and this new elements will be transformed with the rules described above. Beware that the replacement is using a heuristic which could fail for too complex diagrams. See an example under this table.|
 |![bORS](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/c68218e6-5a33-4f5c-92b3-3ab10c666035)| See above. |
+
+Example for the above mentioned extending of a subprocess and the target Petrinet:
+
+![diagram](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/1b61bdcb-0514-4641-bc9a-e80d42dc7b44)
+
+![exp](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/98d0e7e2-7d92-4887-8c45-4c2a6648d40b)
+
+Example for the above mentioned handling of OR-Gateways:
+
+![diagram (1)](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/a27dd78e-8adb-4618-9578-2a86c8c91f4c)
+
+![e](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/66bfbb9c-c0a6-490e-9fbb-0faa09fbba70)
 
 ### Unsupported Elements
 
