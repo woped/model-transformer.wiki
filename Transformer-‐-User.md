@@ -52,3 +52,6 @@ Example for the above mentioned handling of OR-Gateways:
 Compared to the BPMN to Petrinet transformation nearly all Petrinet and Workflow extension elements can be easily converted to BPMN elements.
 Because of that the rules and constraints are simpler.
 
+
+[assets localtest](assets/bpmn_to_pnml_OR_Petrinet.png)
+
