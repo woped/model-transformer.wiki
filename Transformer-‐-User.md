@@ -13,7 +13,7 @@ The following sections will show which elements will be transformed to which pet
 ### Supported Elements
 | BPMN | Petrinet |
 | --- | --- |
-| ![bStart](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/6516bcf6-5a8e-45c0-92e8-f8a1493fa961) | ![pStart](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/8c1e382b-a023-4bfc-97f9-9be7a4796aaa) |
+| ![bStart](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/6516bcf6-5a8e-45c0-92e8-f8a1493fa961 =200x200) | ![pStart](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/8c1e382b-a023-4bfc-97f9-9be7a4796aaa) |
 |![bEnde](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/05531cac-1f4a-401e-8981-f6115e08542e)| ![pEnde](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/145221c5-457e-41be-94c9-0cbddf4458ea)|
 | ![BTask](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/d8d396a5-35f5-404c-9173-f8e8989ac492) | ![PTask](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/9e0bce7e-f004-41d9-afb4-7d165715d8e5) |
 | ![bProcess](https://github.com/Niyada/bpmn-pnml-transformer-poc/assets/61935265/5ccdc2df-a531-4b1d-be67-71511d3c80b1)| All child elements in the process and possible subprocesses will be extended and added to the parent. See an example under this table. |
