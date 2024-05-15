@@ -53,5 +53,5 @@ Compared to the BPMN to Petrinet transformation nearly all Petrinet and Workflow
 Because of that the rules and constraints are simpler.
 
 
-[assets localtest](assets/bpmn_to_pnml_OR_Petrinet.png)
+![assets localtest](assets/bpmn_to_pnml_OR_Petrinet.png)
 
