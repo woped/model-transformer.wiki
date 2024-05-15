@@ -1,13 +1,15 @@
 The following documentations shows the basic transformation behaviour and constraints.
 For this the supported elements and transformation rules will be shown.
 
-# BPMN Input constraints
-# Petrinet Input constraints
 
-# BPMN transformation rules
+
+# BPMN transformation 
 The following sections will show which elements will be transformed to which petrinet element.
 
-## To Petrinet
+## BPMN Input constraints
+
+
+## Mapping To Petrinet
 ### Supported Elements
 | BPMN | Petrinet |
 | --- | --- |
@@ -42,8 +44,9 @@ Example for the above mentioned handling of OR-Gateways:
 
 ## Workflow extension
 
-# Petrinet to BPMN rules
+# Petrinet transformation
 
+## Petrinet Input constraints
 
 
 Compared to the BPMN to Petrinet transformation nearly all Petrinet and Workflow extension elements can be easily converted to BPMN elements.
