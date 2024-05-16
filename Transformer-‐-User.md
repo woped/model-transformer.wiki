@@ -52,11 +52,7 @@ BPMN:
 
 Transformed Petri net:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" style="width: 80vw" width="250"/>
-
-<!-- ![alt text](assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg) -->
-
-<!-- ![alt text](assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg) -->
+<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" style="width: 80vw" width="90vw"/>
 
 ### Unsupported Elements
 
