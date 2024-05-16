@@ -37,22 +37,22 @@ Example for the above-mentioned extending of a subprocess and the target Petrine
 
 BPMN:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/Subprocess_BPMN.svg" style="width: 80vw"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/Subprocess_BPMN.svg" width="896"/>
 
 Transformed Petri net:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/Subprocess_extend_Pertrinet.svg" style="width: 80vw"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/Subprocess_extend_Pertrinet.svg" width="896"/>
 
 
 Example for the above-mentioned handling of OR-Gateways:
 
 BPMN:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg" style="width: 80vw" width="250"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg"  width="896"/>
 
 Transformed Petri net:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" style="width: 80vw" width="90vw"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" width="896"/>
 
 ### Unsupported Elements
 
