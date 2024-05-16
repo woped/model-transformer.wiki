@@ -17,7 +17,7 @@ The input bpmn must adhere to the following constraints to allow the transformat
 - Non supported elements as explained in following section are not allowed.
 
 
-## Mapping To Petrinet
+## To Petrinet
 ### Supported elements
 
 | BPMN | Petrinet |
@@ -54,9 +54,7 @@ Transformed Petri net:
 
 <image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" width="896"/>
 
-### Unsupported Elements
-
-### Ignored Elements
+### Not mentioned Elements
 
 ## To Workflow net
 
@@ -64,7 +62,7 @@ The following table shows additional transformation rules if Woped Workflow nets
 Not mentioned elements are transformed with the same rules as BPMN to Petri net in the previous chapter.
 
 
-| BPMN | Petrinet |
+| BPMN | Workflow net |
 | --- | --- |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bProcess.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfSubprocess.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDJ.svg) |
@@ -80,3 +78,44 @@ Not mentioned elements are transformed with the same rules as BPMN to Petri net 
 
 Compared to the BPMN to Petrinet transformation nearly all Petrinet and Workflow extension elements can be easily converted to BPMN elements.
 Because of that the rules and constraints are simpler.
+
+- Syntactically correct
+- Semantically correct
+- Subprocess must have at least one connected path from start to end
+- Multiple input and/or output arcs from transition or place are only allowed if the node is to control the logic flow (the splitting node should not be a task with an associated action at the same time)
+
+
+
+## Mapping To BPMN
+
+
+| Petri net | BPMN |
+| --- | --- |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/pStart.svg) <br> Zero incoming arcs |  ![alt text](assets/transformer_user/bpmn_to_petrinet/bStart.svg) |
+|  ![alt text](assets/transformer_user/bpmn_to_petrinet/pEnde.svg) <br> Zero outgoing arcs | ![alt text](assets/transformer_user/bpmn_to_petrinet/bEnde.svg) |
+|![alt text](assets/transformer_user/petrinet_to_bpmn/pSimplePlace.svg) <br> Exactly one in and outgoing arc | Will be removed. |
+| ![alt text](assets/transformer_user/petrinet_to_bpmn/pSilentTransition.svg) <br> Silent transition | Will be removed. |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/pXORS.svg) <br> More than one outgoing and/or incoming arcs | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORS.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDS.svg) <br> More than one outgoing and/or incoming arcs | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/BTask.svg) |
+
+
+
+Should the petri net contain woped specific workflow operators they will be handled with the following logic:
+
+| Workflow net | BPMN |
+| --- | --- |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfSubprocess.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bProcess.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDJ.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDS.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORJ.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORS.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORS.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDSJ.svg)|
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg)|
+| ![alt text](assets/transformer_user/petrinet_to_bpmn/pANDXOR.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/pANDXOR.svg) |
+| ![alt text](assets/transformer_user/petrinet_to_bpmn/pXORAND.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/bXORAND.svg) |
+
+
+
+
+
