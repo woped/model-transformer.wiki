@@ -24,7 +24,7 @@ The input bpmn must adhere to the following constraints to allow the transformat
 | --- | --- |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bStart.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pStart.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bEnde.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pEnde.svg) |
-| ![alt text](assets/transformer_user/bpmn_to_petrinet/BTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/PTask.svg)  |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/BTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg)  |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bProcess.svg)  | All child elements in the process and possible subprocesses will be extended and added to the parent. See an example under this table.|
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDS.svg)  |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDJ.svg)  |
@@ -48,11 +48,11 @@ Example for the above-mentioned handling of OR-Gateways:
 
 BPMN:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg" style="width: 80vw"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg" style="width: 80vw" width="250"/>
 
 Transformed Petri net:
 
-<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" style="width: 80vw"/>
+<image src="assets/transformer_user/bpmn_to_petrinet/OR_Petrinet.svg" style="width: 80vw" width="250"/>
 
 <!-- ![alt text](assets/transformer_user/bpmn_to_petrinet/OR_BPMN.svg) -->
 
