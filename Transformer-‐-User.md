@@ -22,7 +22,7 @@ The input bpmn must adhere to the following constraints to allow the transformat
 
 | BPMN | Petrinet |
 | --- | --- |
-| ![alt text](assets/transformer_user/bpmn_to_petrinet/bStart.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pStart.svg) |
+| <img width="400"/> ![alt text](assets/transformer_user/bpmn_to_petrinet/bStart.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pStart.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bEnde.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pEnde.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/BTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg)  |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/bProcess.svg)  | All child elements in the process and possible subprocesses will be extended and added to the parent. See an example under this table.|
@@ -60,7 +60,19 @@ Transformed Petri net:
 
 ## To Workflow net
 
-## Workflow extension
+The following table shows additional transformation rules if Woped Workflow nets are used as a target.
+Not mentioned elements are transformed with the same rules as BPMN to Petri net in the previous chapter.
+
+
+| BPMN | Petrinet |
+| --- | --- |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bProcess.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfSubprocess.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDJ.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDS.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORJ.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORS.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORS.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfANDSJ.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) |
 
 # Petrinet transformation
 
