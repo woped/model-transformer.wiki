@@ -16,6 +16,7 @@ While Petri nets have a mathematical foundation, BPMN diagrams have fewer semant
 - Unsupported elements are not allowed
 
 ## To Petrinet
+
 ### Supported elements
 
 | BPMN | Petrinet |
@@ -30,6 +31,8 @@ While Petri nets have a mathematical foundation, BPMN diagrams have fewer semant
 | <img src="assets/transformer_user/bpmn_to_petrinet/bXORJ.svg" alt="BPMN XOR Join"/> | <img src="assets/transformer_user/bpmn_to_petrinet/pXORJ.svg" alt="Petrinet XOR Join"/> |
 | <img src="assets/transformer_user/bpmn_to_petrinet/bORJ.svg" alt="BPMN OR Join"/> | There are no equivalent mappings for OR Gates. OR Gates will be replaced with a combination of AND and XOR Gates before the actual transformation, and these new elements will be transformed with the rules described above. Beware that the replacement uses a heuristic which could fail for overly complex diagrams. See an example under this table. |
 | <img src="assets/transformer_user/bpmn_to_petrinet/bORS.svg" alt="BPMN OR Split"/> | See above. |
+
+TODO: intermediateCatchEvent für message und time wird zu normaler transition transformiert
 
 Example for Subprocess Expansion
 
@@ -65,12 +68,19 @@ The following table shows additional transformation rules if WoPeD Workflow nets
 | ![BPMN AND-Split-Join](assets/transformer_user/bpmn_to_petrinet/bANDSJ.svg) | ![Workflow AND-Split-Join](assets/transformer_user/bpmn_to_petrinet/wfANDSJ.svg) |
 | ![BPMN XOR-Split-Join](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg) | ![Workflow XOR-Split-Join](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) |
 
+TODO: intermediateCatchEvent für message und time wird zu transition mit toolspecific annotation transformiert
+        IntermediateCatchEvent ->  (Task oder Gateway split)
+        TriggerTransition -> Place -> (Transition oder operator)
+    Falls neue Transition eindeutig zu folgender transition/split zugeordnet kann (kein anderer trigger/resource) werden Transitionen gemergt
+        -> (Transition oder operator) mit Trigger ->
+
+TODO: Swimlanes: Nur Usertasks in root prozess und in genesteten subprocesses werden zu transitionen mit resource annotation transformiert
+
 ### Unmentioned Elements
 
 The transformation rules shown above include only a subset of all possible BPMN elements. Many BPMN elements cannot be transformed because there are no equivalent elements in the Petri/workflow net standard. This includes elements that are part of the control flow, such as ExtensionElements or BusinessRuleTasks. If such an element is encountered the transformation will fail.
 
 There are also elements like TextAnnotations that are not part of the control flow. While these elements cannot be transformed, they can be ignored without affecting the basic function of the BPMN diagram.
-
 
 # Petrinet Transformation
 
@@ -95,6 +105,14 @@ Compared to the BPMN to Petrinet transformation, nearly all Petrinet and Workflo
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDS.svg) <br> More than one outgoing and/or incoming arc | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bTask.svg) |
 
+TODO: Transition als split/join/beides (also in oder outdegree > 1) die einen Namen hat, muss als zwei bpmn elemente dargestellt werden
+        bei Split ist neuer Task vor Gateway, bei Join nach Gateway und bei JoinSplit ist Task zwischen zwei gateways
+    Place -> Transition(RandomName) -> Place
+    Place ->
+
+    -> ANDGateway -> Task(RandomName) -> 
+    ->
+
 If the Petrinet contains WoPeD-specific workflow operators, they will be handled with the following logic:
 
 | Workflow Net | BPMN |
@@ -108,3 +126,14 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg) |
 | ![alt text](assets/transformer_user/petrinet_to_bpmn/pANDXOR.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/bANDXOR.svg) |
 | ![alt text](assets/transformer_user/petrinet_to_bpmn/pXORAND.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/bXORAND.svg) |
+
+TODO: implizieter Task bei allen Workflowoperatoren funktioniert wie bei normaler Transition. Hier können nicht nur AND sondern auch XOR-Operator implizieter Task haben
+
+TODO: Transition ohne Namen mit Message oder Time wird zu intermediateCatchEvent ohne namen transformiert
+      Transition mit Namen wird als intermediateCatchEvent und Task gesplitet.
+      Transition als gate/wf operator wird immer zu intermediateCatchEvent und entsprechendem BPMN-Gateway gesplittet
+
+TODO: Elemente mit Resource werden zur swimlane mit resource-name hinzugefügt
+      Pool bekommt namen von organizationName
+      Alle neuen BPMN Elemente ohne mögliche Zuordnung landen in "Unkown participant" Lane
+      Wenn Subprocess mindestens eine resource (aber dann alle anderen resourcen in selbem subprocess den selben namen haben sonst Exception) wird auch subprocess auf root ebene zu Lane hinzugefügt
