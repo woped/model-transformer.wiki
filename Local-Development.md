@@ -82,3 +82,20 @@ The use the following template create you required launch / debug configs:
 
 Set your breakpoints and run the desired function by going to the `Run and debug` view, selecting the corresponding launch config in the top left corner and hitting the small green play button next to it.
 ```
+
+---
+
+# Working with Docker
+
+The transformer is also beeing deployed to the DHBW server as a docker container. Therefore a `Dockerfile` exists on the root level of the project that is used to build the corresponding image.
+
+
+To build the image locally use the following command:
+```
+docker build  -t converter:latest .
+```
+
+To run and test the container from this image use:
+```
+docker run --rm -p 8080:8080 -e PORT=8080 converter:latest
+```
