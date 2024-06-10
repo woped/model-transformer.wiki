@@ -72,7 +72,10 @@ The use the following template create you required launch / debug configs:
                 "--port", "8888"
             ],
             "console": "integratedTerminal",
-            "justMyCode": true
+            "justMyCode": true,
+            "env": { // Automatically set env for selecting the safe xml library on start
+                "FORCE_STD_XML": "true"
+            }
         },
     ]
 }
