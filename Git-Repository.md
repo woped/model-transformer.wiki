@@ -76,3 +76,7 @@ They can be found in this repository under `Settings` > `Secrets and variables`.
 | `GCP_SERVICE_ACCOUNT` | `Action` | Email address or unique identifier of the Google Cloud service account for which to impersonate and generate credentials ([source](https://github.com/google-github-actions/auth)). `service-account` and `project-id` can be retrieved by executing the `/scripts/github-actions-gcp.sh` script. | `<service-account>@<project-id>.iam.gserviceaccount.com` |
 | `DOCKER_HUB_USERNAME ` | `Action` | Username of the corresponding Docker Hub account. Docker images will be published automatically to this container registry by the deployment pipeline. | `<username-as-a-simple-string>` |
 | `DOCKER_HUB_ACCESSTOKEN ` | `Action` | Access token of (not password!) the corresponding Docker Hub account. Docker images will be published automatically to this container registry by the deployment pipeline. | `<accesstoken-as-a-simple-string>` |
+| `GCP_SERVICE_ACCOUNT_CERTIFICATE ` | `Action` | Google Cloud Platform Service account certificate json contents **encoded as a base 64 string**. | `<json-as-base64>` |
+
+> [!NOTE]
+> Use `echo $(<certificate-file.json) | base64` to encode the certificate file (here named to `certificate-file.json`).
