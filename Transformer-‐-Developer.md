@@ -4,11 +4,15 @@ The discussed topics include the BPMN and Petri net models, the test concept, an
 
 # Models
 
-To simplify the parsing and construction of the XML-based diagrams, the **pydantic_xml** XML Objectmapper package is used. All models are defined [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/tree/main/src/transform/transformer/models). Particularly important are the BPMN [Process](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/models/bpmn/bpmn.py#L87) and PNML [Net](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/models/pnml/pnml.py#L53) classes. These classes define most of the mapped tags, as well as numerous helper structures and methods. They are used to modify the diagrams more efficiently with dictionary lookups because the object mapper only allows sets or lists.
+To simplify parsing and constructing XML-based diagrams, we use the **pydantic_xml** XML Objectmapper package. You can find all models [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/tree/main/src/transform/transformer/models). 
+
+The most important models are the BPMN [Process](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/models/bpmn/bpmn.py) and PNML [Net](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/models/pnml/pnml.py) classes. These classes define most of the mapped tags and include many helper structures and methods. They make it easier to modify the diagrams efficiently using dictionary lookups, as the object mapper only supports sets or lists.
+
+The default lxml parser is vulnerable to XML attacks. As a secure alternative, we use [defusedxml](https://pypi.org/project/defusedxml/). To enable this, set the environment variable **FORCE_STD_XML** to any value at startup.
 
 # Transformation
 
-For the BPMN to Petri net transformation, the most important function can be found [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/transform.py#L33), and for the Petri net to BPMN transformation [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/transform.py#L44).
+For the BPMN to Petri net transformation, the most important function can be found [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/transform.py), and for the Petri net to BPMN transformation [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/transform.py).
 
 The transformation can be simplified into the following steps:
 1. Apply preprocessing to the source diagram.
@@ -16,7 +20,7 @@ The transformation can be simplified into the following steps:
 3. Use the mapping rules to add the remaining elements to the target diagram.
 4. Use the mapping rules to add the previously moved workflow elements to the target diagram.
 5. Add the edges to the target diagram.
-6. If necessary, apply postprocessing to the target diagram.
+6. Apply postprocessing to the target diagram.
 
 Although these steps may seem overcomplicated at first—since preprocessing could be handled directly while creating the target diagram without modifying the source diagram—this approach improves readability and maintainability. Therefore, a potentially less efficient but more understandable approach was chosen.
 
@@ -24,29 +28,40 @@ Although these steps may seem overcomplicated at first—since preprocessing cou
 
 ### BPMN to Petri Net
 
-To handle OR-gates, they are [replaced with a combination of XOR and AND operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py). This requires finding the last flow that joins each opened flow from the OR-split. Since this cannot be done reliably with very complex diagrams, it is a heuristic that tries its best but might fail.
+To handle OR-gates, we [replace them with a combination of XOR and AND operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/or_gateways.py). This involves finding the last flow that joins each opened flow from the OR-split. This heuristic might fail with very complex diagrams.
 
-To handle subprocesses with the ST-net as a target, all subprocesses are recursively [expanded](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py). This means that all the child elements of a subprocess are placed into the parent.
+For subprocesses targeting ST-net, we [expand all subprocesses recursively](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py). This means placing all the child elements of a subprocess into the parent.
 
 ### BPMN to Workflow Net
 
-Here, the OR-gateway extension is conducted as described above. 
+We handle OR-gateways as described above.
 
-Additionally, unnecessary gateways that do not split the control flow are [removed](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py#L7), and a temporary **GenericBPMNNode** is [placed](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py#L26) between adjacent gateways.
+Additionally, we [remove unnecessary gateways](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/all_gateways.py) that do not split the control flow. We place a temporary **GenericBPMNNode** between adjacent gateways.
 
-Finally, another **GenericBPMNNode** is [placed](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/insert_adjacent_subprocesses.py) between adjacent subprocesses. 
-
-These **GenericBPMNNodes** will be transformed to the necessary places to succeed in the transformation.
+Adjacent BPMN elements that transform into transitions can break the process if next to other workflow elements. To prevent this, we [insert helper nodes](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/adjacent_inserter.py) around each critical element. These will transform into Places.
 
 ### Petri Net to BPMN
 
-Due to the well-defined rules compared to BPMN, less preprocessing is necessary. Currently, the only preprocessing is [splitting combined workflow operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/split_different_operator.py). This includes only the mixed operators that are replaced with two single operators.
+In Petri nets, dangling transitions have no incoming or outgoing arcs and can produce unlimited tokens, a feature not present in BPMN. We [add a place before each dangling transition](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/dangling_transition.py).
+
+### Workflow Net to BPMN
+
+Workflow operators can combine every possible combination of joins and splits for AND- and XOR-Gateways. However, combined XOR-AND and AND-XOR combinations are not supported in BPMN. We [split these into multiple gateways](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/workflow_operators.py). We also replace workflow operators with a single helper node, reducing multiple transitions and places to simplify the transformation.
+
+Transitions with multiple incoming or outgoing arcs are joins. If they have a name, they are also implicit tasks. BPMN does not support this concept. We [split the implicit task and gateway into multiple elements](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/vanilla_gateway_transition.py).
+
+Event triggers are part of transitions or operators but must be separate elements in BPMN. We [split them into multiple elements](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/event_trigger.py). For simple transition tasks and splits, we prepend the trigger helper node. For joins, we append it. For Join/Split Combinations, we split the operator into a join and a split, inserting the trigger helper node between them.
+
 
 ## Postprocessing
 
+### BPMN to Workflow Net
+
+In workflow nets, triggers can be assigned to transitions or operators but are always a single element. After transformation, the trigger transition merges with the following transition or workflow operator combination. This works only if the following transition has one incoming arc from the place after the trigger.
+
 ### Petri Net to BPMN
 
-Because Petri nets cannot have a place following another place or a transition following another transition, elements like silent transitions must be introduced. Although these elements are removed during the transformation as part of the user guide, after applying the actual mapping rules, they are transformed into gates/empty tasks. Therefore, as part of the [postprocessing](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/transform.py#L105-106), empty tasks and XOR-gates with exactly one incoming and outgoing flow are removed.
+Petri nets cannot have a place following another place or a transition following another transition. Therefore, we introduce silent transitions. Although these are removed during the transformation, they are transformed into gates/empty tasks as part of the user guide. During [postprocessing](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/transform.py), we remove empty tasks and XOR-gates with exactly one incoming and outgoing flow.
 
 # Test Concept
 
