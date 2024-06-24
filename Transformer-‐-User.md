@@ -33,8 +33,6 @@ While Petri nets have a mathematical foundation, BPMN diagrams have fewer semant
 | <img src="assets/transformer_user/trigger/bMessageEvent.svg" alt="Message Event"/> | <img src="assets/transformer_user/trigger/pNormalTransition.svg" alt="Normal Transition"/> |
 | <img src="assets/transformer_user/trigger/bTimerEvent.svg" alt="Timer Event"/> | <img src="assets/transformer_user/trigger/pNormalTransition.svg" alt="Normal Transition"/> |
 
-TODO: intermediateCatchEvent für message und time wird zu normaler transition transformiert
-
 Example for Subprocess Expansion
 
 BPMN:
@@ -75,14 +73,6 @@ The following table shows additional transformation rules if WoPeD Workflow nets
 | <img src="assets/transformer_user/trigger/bSimpleLane.svg" alt="Swimlane"/> | <img src="assets/transformer_user/trigger/pSimpleResource.svg" alt="Trigger Resource"/> |
 | <img src="assets/transformer_user/trigger/bUnkownLane.svg" alt="Unkown Lane"/> | <img src="assets/transformer_user/trigger/pUnkownResource.svg" alt="Unkown Resource"/>  |
 
-TODO: intermediateCatchEvent für message und time wird zu transition mit toolspecific annotation transformiert
-        IntermediateCatchEvent ->  (Task oder Gateway split)
-        TriggerTransition -> Place -> (Transition oder operator)
-    Falls neue Transition eindeutig zu folgender transition/split zugeordnet kann (kein anderer trigger/resource) werden Transitionen gemergt
-        -> (Transition oder operator) mit Trigger ->
-
-TODO: Swimlanes: Nur Usertasks in root prozess und in genesteten subprocesses werden zu transitionen mit resource annotation transformiert
-
 ### Unmentioned Elements
 
 The transformation rules shown above include only a subset of all possible BPMN elements. Many BPMN elements cannot be transformed because there are no equivalent elements in the Petri/workflow net standard. This includes elements that are part of the control flow, such as ExtensionElements or BusinessRuleTasks. If such an element is encountered the transformation will fail.
@@ -115,15 +105,6 @@ Compared to the BPMN to Petrinet transformation, nearly all Petrinet and Workflo
 | <img src="assets/transformer_user/implicitTask/pTaskAndJoin.svg" alt="Task and Join"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoin.svg" alt="Task and Join"/>  |
 | <img src="assets/transformer_user/implicitTask/pTaskAndJoinSplit.svg" alt="Task and JoinSplit"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoinSplit.svg" alt="Task and JoinSplit"/>  |
 
-
-TODO: Transition als split/join/beides (also in oder outdegree > 1) die einen Namen hat, muss als zwei bpmn elemente dargestellt werden
-        bei Split ist neuer Task vor Gateway, bei Join nach Gateway und bei JoinSplit ist Task zwischen zwei gateways
-    Place -> Transition(RandomName) -> Place
-    Place ->
-
-    -> ANDGateway -> Task(RandomName) -> 
-    ->
-
 If the Petrinet contains WoPeD-specific workflow operators, they will be handled with the following logic:
 
 | Workflow Net | BPMN |
@@ -140,13 +121,3 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | <img src="assets/transformer_user/implicitTask/pTaskMessageAndJoin.svg" alt="TaskTimer and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskMessageAndSplit.svg" alt="TaskMessage and Split"/>  |
 | <img src="assets/transformer_user/implicitTask/pTaskTimerAndSplit.svg" alt="TaskTimer and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskTimerAndSplit.svg" alt="TaskTimer and Split"/>  |
 
-TODO: implizieter Task bei allen Workflowoperatoren funktioniert wie bei normaler Transition. Hier können nicht nur AND sondern auch XOR-Operator implizieter Task haben
-
-TODO: Transition ohne Namen mit Message oder Time wird zu intermediateCatchEvent ohne namen transformiert
-      Transition mit Namen wird als intermediateCatchEvent und Task gesplitet.
-      Transition als gate/wf operator wird immer zu intermediateCatchEvent und entsprechendem BPMN-Gateway gesplittet
-
-TODO: Elemente mit Resource werden zur swimlane mit resource-name hinzugefügt
-      Pool bekommt namen von organizationName
-      Alle neuen BPMN Elemente ohne mögliche Zuordnung landen in "Unkown participant" Lane
-      Wenn Subprocess mindestens eine resource (aber dann alle anderen resourcen in selbem subprocess den selben namen haben sonst Exception) wird auch subprocess auf root ebene zu Lane hinzugefügt
