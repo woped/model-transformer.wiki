@@ -30,9 +30,8 @@ While Petri nets have a mathematical foundation, BPMN diagrams have fewer semant
 | <img src="assets/transformer_user/bpmn_to_petrinet/bXORS.svg" alt="BPMN XOR Split"/> | <img src="assets/transformer_user/bpmn_to_petrinet/pXORS.svg" alt="Petrinet XOR Split"/> |
 | <img src="assets/transformer_user/bpmn_to_petrinet/bXORJ.svg" alt="BPMN XOR Join"/> | <img src="assets/transformer_user/bpmn_to_petrinet/pXORJ.svg" alt="Petrinet XOR Join"/> |
 | <img src="assets/transformer_user/bpmn_to_petrinet/bORJ.svg" alt="BPMN OR Join"/> | There are no equivalent mappings for OR Gates. OR Gates will be replaced with a combination of AND and XOR Gates before the actual transformation, and these new elements will be transformed with the rules described above. Beware that the replacement uses a heuristic which could fail for overly complex diagrams. See an example under this table. |
-| <img src="assets/transformer_user/bpmn_to_petrinet/bORS.svg" alt="BPMN OR Split"/> | See above. |
-<!-- | Bild link einfügen |  Bild link einfügen| message zu transition-->
-<!-- | Bild link einfügen |  Bild link einfügen| timer zu transition-->
+| <img src="assets/transformer_user/trigger/bMessageEvent.svg" alt="Message Event"/> | <img src="assets/transformer_user/trigger/pNormalTransition.svg" alt="Normal Transition"/> |
+| <img src="assets/transformer_user/trigger/bTimerEvent.svg" alt="Timer Event"/> | <img src="assets/transformer_user/trigger/pNormalTransition.svg" alt="Normal Transition"/> |
 
 TODO: intermediateCatchEvent für message und time wird zu normaler transition transformiert
 
@@ -69,10 +68,12 @@ The following table shows additional transformation rules if WoPeD Workflow nets
 | ![BPMN XOR Split](assets/transformer_user/bpmn_to_petrinet/bXORS.svg) | ![Workflow XOR Split](assets/transformer_user/bpmn_to_petrinet/wfXORS.svg) |
 | ![BPMN AND-Split-Join](assets/transformer_user/bpmn_to_petrinet/bANDSJ.svg) | ![Workflow AND-Split-Join](assets/transformer_user/bpmn_to_petrinet/wfANDSJ.svg) |
 | ![BPMN XOR-Split-Join](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg) | ![Workflow XOR-Split-Join](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) |
-<!-- | Bild link einfügen |  Bild link einfügen| message zu transition mit nachricht symbol-->
-<!-- | Bild link einfügen |  Bild link einfügen| timer zu transition mit uhr symbol-->
-<!-- | Bild link einfügen |  Bild link einfügen| Prozess mit Task und message-->
-<!-- | Bild link einfügen |  Bild link einfügen| Swimlane wegen Resource-->
+| <img src="assets/transformer_user/trigger/bMessageEvent.svg" alt="Message Event"/> | <img src="assets/transformer_user/trigger/pMessageEvent.svg" alt="Message Event"/> |
+| <img src="assets/transformer_user/trigger/bTimerEvent.svg" alt="Timer Event"/> | <img src="assets/transformer_user/trigger/pTimerEvent.svg" alt="Timer Event"/> |
+| <img src="assets/transformer_user/trigger/bTaskMessageEventCombination.svg" alt="TaskMessage Event Combination"/> | <img src="assets/transformer_user/trigger/pTaskMessageEventCombination.svg" alt="TaskMessage Event Combination"/> |
+| <img src="assets/transformer_user/trigger/bTaskTimerEventCombination.svg" alt="TaskTimer Event Combination"/> | <img src="assets/transformer_user/trigger/pTaskTimerEventCombination.svg" alt="TaskTimer Event Combination"/> |
+| <img src="assets/transformer_user/trigger/bSimpleLane.svg" alt="Swimlane"/> | <img src="assets/transformer_user/trigger/pSimpleResource.svg" alt="Trigger Resource"/> |
+| <img src="assets/transformer_user/trigger/bUnkownLane.svg" alt="Unkown Lane"/> | <img src="assets/transformer_user/trigger/pUnkownResource.svg" alt="Unkown Resource"/>  |
 
 TODO: intermediateCatchEvent für message und time wird zu transition mit toolspecific annotation transformiert
         IntermediateCatchEvent ->  (Task oder Gateway split)
@@ -110,9 +111,10 @@ Compared to the BPMN to Petrinet transformation, nearly all Petrinet and Workflo
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pXORS.svg) <br> More than one outgoing and/or incoming arc | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORS.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDS.svg) <br> More than one outgoing and/or incoming arc | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bTask.svg) |
-<!-- | Bild link einfügen |  Bild link einfügen| Split darstellung prozess-->
-<!-- | Bild link einfügen |  Bild link einfügen| Join Darstellung Prozess-->
-<!-- | Bild link einfügen |  Bild link einfügen| JoinSplit Darstellung Prozess-->
+| <img src="assets/transformer_user/implicitTask/pTaskAndSplit.svg" alt="Task and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskAndSplit.svg" alt="Task and Split"/>  |
+| <img src="assets/transformer_user/implicitTask/pTaskAndJoin.svg" alt="Task and Join"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoin.svg" alt="Task and Join"/>  |
+| <img src="assets/transformer_user/implicitTask/pTaskAndJoinSplit.svg" alt="Task and JoinSplit"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoinSplit.svg" alt="Task and JoinSplit"/>  |
+
 
 TODO: Transition als split/join/beides (also in oder outdegree > 1) die einen Namen hat, muss als zwei bpmn elemente dargestellt werden
         bei Split ist neuer Task vor Gateway, bei Join nach Gateway und bei JoinSplit ist Task zwischen zwei gateways
@@ -135,12 +137,8 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/wfXORSJ.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORSJ.svg) |
 | ![alt text](assets/transformer_user/petrinet_to_bpmn/pANDXOR.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/bANDXOR.svg) |
 | ![alt text](assets/transformer_user/petrinet_to_bpmn/pXORAND.svg) | ![alt text](assets/transformer_user/petrinet_to_bpmn/bXORAND.svg) |
-<!-- | Bild link einfügen |  Bild link einfügen| transition mit nachricht symbol zu catchevent-->
-<!-- | Bild link einfügen |  Bild link einfügen| transition mit uhr symbol zu catchevent-->
-<!-- | Bild link einfügen |  Bild link einfügen| Prozess mit transition mit nachricht symbol-->
-<!-- | Bild link einfügen |  Bild link einfügen| Prozess mit transition mit uhr symbol-->
-<!-- | Bild link einfügen |  Bild link einfügen| Prozess mit transition mit nachricht symbol mit gateway-->
-<!-- | Bild link einfügen |  Bild link einfügen| Prozess mit transition mit uhr symbol mit gateway-->
+| <img src="assets/transformer_user/implicitTask/pTaskMessageAndJoin.svg" alt="TaskTimer and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskMessageAndSplit.svg" alt="TaskMessage and Split"/>  |
+| <img src="assets/transformer_user/implicitTask/pTaskTimerAndSplit.svg" alt="TaskTimer and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskTimerAndSplit.svg" alt="TaskTimer and Split"/>  |
 
 TODO: implizieter Task bei allen Workflowoperatoren funktioniert wie bei normaler Transition. Hier können nicht nur AND sondern auch XOR-Operator implizieter Task haben
 
