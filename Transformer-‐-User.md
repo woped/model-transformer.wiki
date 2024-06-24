@@ -100,7 +100,7 @@ Compared to the BPMN to Petrinet transformation, nearly all Petrinet and Workflo
 | ![alt text](assets/transformer_user/petrinet_to_bpmn/pSilentTransition.svg) <br> Silent transition | Will be removed. |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pXORS.svg) <br> More than one outgoing and/or incoming arc | ![alt text](assets/transformer_user/bpmn_to_petrinet/bXORS.svg) |
 | ![alt text](assets/transformer_user/bpmn_to_petrinet/pANDS.svg) <br> More than one outgoing and/or incoming arc | ![alt text](assets/transformer_user/bpmn_to_petrinet/bANDS.svg) |
-| ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/bTask.svg) |
+| ![alt text](assets/transformer_user/bpmn_to_petrinet/pTask.svg) | ![alt text](assets/transformer_user/bpmn_to_petrinet/BTask.svg) |
 | <img src="assets/transformer_user/implicitTask/pTaskAndSplit.svg" alt="Task and Split"/> | <img src="assets/transformer_user/implicitTask/bTaskAndSplit.svg" alt="Task and Split"/>  |
 | <img src="assets/transformer_user/implicitTask/pTaskAndJoin.svg" alt="Task and Join"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoin.svg" alt="Task and Join"/>  |
 | <img src="assets/transformer_user/implicitTask/pTaskAndJoinSplit.svg" alt="Task and JoinSplit"/> | <img src="assets/transformer_user/implicitTask/bTaskAndJoinSplit.svg" alt="Task and JoinSplit"/>  |
