@@ -26,25 +26,17 @@ Although these steps may seem overcomplicated at first—since preprocessing cou
 
 ## Preprocessing
 
-### BPMN to Petri Net
-
-To handle OR-gates, we [replace them with a combination of XOR and AND operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/or_gateways.py). This involves finding the last flow that joins each opened flow from the OR-split. This heuristic might fail with very complex diagrams.
-
-For subprocesses targeting ST-net, we [expand all subprocesses recursively](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/extend_process.py). This means placing all the child elements of a subprocess into the parent.
-
 ### BPMN to Workflow Net
 
-We handle OR-gateways as described above.
+To handle OR-gates, we [replace them with a combination of XOR and AND operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/or_gateways.py). This involves finding the last flow that joins each opened flow from the OR-split. This heuristic might fail with very complex diagrams.
 
 Additionally, we [remove unnecessary gateways](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/all_gateways.py) that do not split the control flow. We place a temporary **GenericBPMNNode** between adjacent gateways.
 
 Adjacent BPMN elements that transform into transitions can break the process if next to other workflow elements. To prevent this, we [insert helper nodes](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/adjacent_inserter.py) around each critical element. These will transform into Places.
 
-### Petri Net to BPMN
+### Workflow Net to BPMN
 
 In Petri nets, dangling transitions have no incoming or outgoing arcs and can produce unlimited tokens, a feature not present in BPMN. We [add a place before each dangling transition](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/dangling_transition.py).
-
-### Workflow Net to BPMN
 
 Workflow operators can combine every possible combination of joins and splits for AND- and XOR-Gateways. However, combined XOR-AND and AND-XOR combinations are not supported in BPMN. We [split these into multiple gateways](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/preprocess_pnml/workflow_operators.py). We also replace workflow operators with a single helper node, reducing multiple transitions and places to simplify the transformation.
 
@@ -59,7 +51,7 @@ Event triggers are part of transitions or operators but must be separate element
 
 In workflow nets, triggers can be assigned to transitions or operators but are always a single element. After transformation, the trigger transition merges with the following transition or workflow operator combination. This works only if the following transition has one incoming arc from the place after the trigger.
 
-### Petri Net to BPMN
+### Workflow Net to BPMN
 
 Petri nets cannot have a place following another place or a transition following another transition. Therefore, we introduce silent transitions. Although these are removed during the transformation, they are transformed into gates/empty tasks as part of the user guide. During [postprocessing](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_petrinet_to_bpmn/transform.py), we remove empty tasks and XOR-gates with exactly one incoming and outgoing flow.
 
