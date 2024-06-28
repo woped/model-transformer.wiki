@@ -106,6 +106,25 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | <img src="assets/transformer_user/trigger/pSimpleResource.svg" alt="Trigger Resource"/> | <img src="assets/transformer_user/trigger/bSimpleLane.svg" alt="Swimlane"/> |
 
 
+| ID  | Ausnahme                                    | Beschreibung                                                                                         |
+|-----|---------------------------------------------|------------------------------------------------------------------------------------------------------|
+| 0   | UnexpectedError                             | Unerwarteter Fehler                                                                                  |
+| 1   | NotSupportedBPMNElement                     | BPMN-Element wird nicht unterstützt                                                                  |
+| 2   | MissingEnvironmentVariable                  | Fehlende Umgebungsvariable                                                                           |
+| 3   | TokenCheckUnsuccessful                      | Token-Überprüfung nicht erfolgreich                                                                  |
+| 4   | UnexpectedQueryParameter                    | Unerwarteter Abfrageparameter                                                                        |
+| 5   | UnnamedLane                                 | Namenlose Bahn                                                                                       |
+| 6   | UnknownIntermediateCatchEvent               | Unbekanntes Zwischenfangevent                                                                        |
+| 7   | WrongSubprocessDegree                       | Falscher Subprozess-Grad                                                                             |
+| 8   | ORGatewayDetectionIssue                     | OR-Gateway-Erkennungsproblem                                                                         |
+| 9   | SubprocessWrongInnerSourceSinkDegree        | Falscher innerer Source/Sink-Grad in Subprozessen                                                    |
+| 10  | UnknownResourceOrganizationMapping          | Unbekannte Ressourcenzuordnung                                                                       |
+| 11  | InvalidInputXML                             | Ungültiger Eingabe-XML-Inhalt                                                                        |
+| 12   | PrivateInternalException                    | Interne Fehler, die nicht für Benutzer sichtbar sein sollen                                          |
+| 13   | InternalTransformationException             | Interne Fehler während der Transformation                                                            |
+
+
+
 
 
 
