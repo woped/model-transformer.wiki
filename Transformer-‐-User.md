@@ -113,12 +113,12 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | 2   | MissingEnvironmentVariable                  | Fehlende Umgebungsvariable                     | Name von Variable                                                       |
 | 3   | TokenCheckUnsuccessful                      | Token-Überprüfung nicht erfolgreich            | ----                                                                    |
 | 4   | UnexpectedQueryParameter                    | Unerwarteter Abfrageparameter                  | Name von Query Parameter                                                |
-| 5   | UnnamedLane                                 | Namenlose Bahn                                 | ----                                                                    |
-| 6   | UnknownIntermediateCatchEvent               | Unbekanntes Zwischenfangevent                  | ----                                                                    |
-| 7   | WrongSubprocessDegree                       | Falscher Subprozess-Grad                       | ----                                                                    |
-| 8   | ORGatewayDetectionIssue                     | OR-Gateway-Erkennungsproblem                   | ----                                                                    |
-| 9   | SubprocessWrongInnerSourceSinkDegree        | Falscher innerer Source/Sink-Grad in Subprozessen  | ----                                                                |
-| 10  | UnknownResourceOrganizationMapping          | Unbekannte Ressourcenzuordnung                 | ----                                                                    |
+| 5   | UnnamedLane                                 | Für jede Lane muss ein Name existieren         | ----                                                                    |
+| 6   | UnknownIntermediateCatchEvent               | Unbekannten Intermediate-Event-Typ benutzt        | ----                                                                    |
+| 7   | WrongSubprocessDegree                       | Subprozesse müssen genau 1 Ein- und Ausgang besitzen | ----                                                                    |
+| 8   | ORGatewayDetectionIssue                     | Fehler bei der SPLIT-JOIN Erkennung eines OR-Gateways | ----                                                                    |
+| 9   | SubprocessWrongInnerSourceSinkDegree        | Im Subprozess darf Quelle keinen eingehenden und Senke keinen ausgehenden Bogen besitzen  | ----                                                                |
+| 10  | UnknownResourceOrganizationMapping          | Die Ressourcen müssen zur selben Organisation gehören | ----                                                                    |
 | 11  | InvalidInputXML                             | Ungültiger Eingabe-XML-Inhalt                  | ----                                                                    |
 | 12  | PrivateInternalException                    | Interne Fehler, die nicht für Benutzer sichtbar sein sollen  | ----                                        |
 | 13  | InternalTransformationException             | Interne Fehler während der Transformation      | ----                                                                    |
