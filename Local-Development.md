@@ -47,10 +47,11 @@ Then perform the following action in VS Code:
 
 The following table contains the commands needed for executing the corresponding cloud function.
 
-|Function Name | Command |
-| ------------ | ------- |
-| `health`     | `functions-framework --target "get_health" --source "src/health/main.py" --signature-type "http" --port 8888` |
-| `transform`  | `functions-framework --target "post_transform" --source "src/transform/main.py" --signature-type "http" --port 8888` |
+|Function Name  | Command |
+| ------------- | ------- |
+| `health`      | `functions-framework --target "get_health" --source "src/health/main.py" --signature-type "http" --port 8888` |
+| `transform`   | `functions-framework --target "post_transform" --source "src/transform/main.py" --signature-type "http" --port 8888` |
+| `checkTokens` | `functions-framework --target "check_tokens" --source "src/checkTokens/main.py" --signature-type "http" --port 8888` |
 
 ## Debugging
 To Debug the local cloud function in the suggested IDE (MS VS Code) you will have to create a launch configuration. Do this by creating a `launch.json` file in the `.vscode` directory.
