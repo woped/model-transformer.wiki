@@ -1,4 +1,7 @@
 The following documentation outlines the basic transformation behavior and constraints. It details the supported elements and transformation rules.
+# Swagger documentation and Bruno Collection
+
+You can find the Swagger documentation [here](https://niyada.github.io/bpmn-pnml-transformer-poc/). Please take note that Swagger only works if the XML does not contain any line breaks and all quotation marks are escaped with a backslash as shown in the examples. Furthermore, the error cases are not correctly displayed in Swagger. For a better experience please use the Bruno Collection which you can find [here](https://github.com/Niyada/bpmn-pnml-transformer-poc/tree/main/docs/Bruno-Collection/BPMN-PNML-Transformer).
 
 # BPMN Transformation
 
