@@ -15,50 +15,6 @@ WWI21/58-poc-setup
 ``` 
 
 
-
-# Structure
-
-This section presents the structure of this repository.
-
-```javas
-
-ROOT
-├── .github
-│   └── workflows               // hold all github action workflows
-│       ├── deploy.yml          // ├── continuous deployment pipeline
-│       └── integration.yml     // └── integration deployment pipeline
-|
-├── .gitignore
-├── .ruff.toml
-├── .vscode                     // vs code specific files
-│   ├── launch.json             // └── local launch json for debugging
-│   └── settings.json.       
-|
-├── README.md
-├── renovate.json
-├── requirements.txt            // holds all python dependencies for local dev, prod and pipeline runs
-├── doc                         // holds files relevant for documentation in readme.md or wiki
-│   └── imgs                    // └── figures and images used in this repository's documentation
-|
-├── scripts                     // holds misc scripts for local dev
-│   └── github-actions-gcp.sh
-|
-├── src                         // contains main source code
-│   ├── cloud-function-1        // ├── source code for 1st cloud function
-|   ├── cloud-function-2        // ├── source code for 2nd cloud function
-|   ├── ...                     // ├── source code for 2nd cloud function
-|   └── transformer             // └── contains transormation business logic
-|
-└── test                        // contains all tests
-    ├── e2e                     // ├── contains all end-to-end tests
-    │   └── ...                 
-    ├── integration             // ├── contains all integration tests
-    │   └── ...
-    └── unit                    // └── contains all unit tests
-        └── ...
-```
-
-
 # Secrets
 
 This section describes and explains all the required secrets stored in this repository.
