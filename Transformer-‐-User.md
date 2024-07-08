@@ -125,6 +125,7 @@ If the Petrinet contains WoPeD-specific workflow operators, they will be handled
 | 11  | InvalidInputXML                             | Ungültiger Eingabe-XML-Inhalt                  | ----                                                                    |
 | 12  | PrivateInternalException                    | Interne Fehler, die nicht für Benutzer sichtbar sein sollen  | ----                                        |
 | 13  | InternalTransformationException             | Interne Fehler während der Transformation      | ----                                                                    |
+| 14  | NoRequestTokensAvailable            | Aktuell keine Token für ein Transformations-Request verfügbar      | ----                                                                    |
 
 
 
