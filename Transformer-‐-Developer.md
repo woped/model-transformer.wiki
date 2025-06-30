@@ -28,7 +28,12 @@ Although these steps may seem overcomplicated at first—since preprocessing cou
 
 ### BPMN to Workflow Net
 
-To handle OR-gates, we [replace them with a combination of XOR and AND operators](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/or_gateways.py). This involves finding the last flow that joins each opened flow from the OR-split. This heuristic might fail with very complex diagrams.
+Since the previous heuristic for translating OR gateways does not ensure a reliable transformation in more complex cases, OR gateways are currently not supported.
+
+During the transformation of EventBasedGateways from BPMN to PNML, they are transformed analogously to XOR Gateways.
+
+In WoPeD, multiple nets within a single PNML file are displayed in separate views. These nets are completely independent of one another, and no interaction between them is possible. For this reason, the transformation from BPMN to PNML supports a maximum of one pool.
+
 
 Additionally, we [remove unnecessary gateways](https://github.com/Niyada/bpmn-pnml-transformer-poc/blob/main/src/transform/transformer/transform_bpmn_to_petrinet/preprocess_bpmn/all_gateways.py) that do not split the control flow. We place a temporary **GenericBPMNNode** between adjacent gateways.
 
@@ -50,6 +55,15 @@ Event triggers are part of transitions or operators but must be separate element
 ### BPMN to Workflow Net
 
 In workflow nets, triggers can be assigned to transitions or operators but are always a single element. After transformation, the trigger transition merges with the following transition or workflow operator combination. This works only if the following transition has one incoming arc from the place after the trigger.
+
+The information indicating whether a task is a User Task or a Service Task is consistently preserved in all cases during the transformation to PNML.
+
+If a User Task is assigned neither an organization nor a role, only a resource trigger with empty attribute values is included.
+
+If an organization is specified but no role, only the organization is included, while the role element remains empty.
+
+If both an organization and a role are assigned to the User Task, both pieces of information are fully and consistently represented in the PNML file.
+
 
 ### Workflow Net to BPMN
 
